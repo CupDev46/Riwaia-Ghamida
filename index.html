@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0c10">
+  <title>الدار المهجورة — قارئ الرواية</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-candle house-light-on moon-on">
+  <!-- خلفية الدار المهجورة -->
+  <div class="abandoned-scene" aria-hidden="true">
+    <div class="sky-gradient"></div>
+    <div class="stars-layer" id="starsLayer"></div>
+    <div class="cloud cloud-one"></div>
+    <div class="cloud cloud-two"></div>
+    <div class="moon-glow"></div>
+    <div class="moon-disc"></div>
+
+    <!-- رسم ظلي للدار المهجورة والأشجار -->
+    <svg class="manor-silhouette" viewBox="0 0 1440 620" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="manorGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#141720"/>
+          <stop offset="100%" stop-color="#07080c"/>
+        </linearGradient>
+        <radialGradient id="windowGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#e8a848" stop-opacity="0.75"/>
+          <stop offset="60%" stop-color="#b86b24" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+
+      <!-- تلال بعيدة -->
+      <path d="M0,470 Q240,415 510,455 T1040,445 T1440,465 L1440,620 L0,620 Z" fill="#0b0d13"/>
+
+      <!-- سياج مكسور -->
+      <g stroke="#11141c" stroke-width="4" fill="none" opacity="0.85">
+        <path d="M60,545 L470,535 M970,535 L1390,548"/>
+        <path d="M90,515 L88,565 M130,518 L134,565 M175,514 L173,565 M220,522 L215,565 M265,512 L266,565 M310,516 L315,565 M355,510 L352,565 M400,514 L401,565"/>
+        <path d="M1020,512 L1022,565 M1065,518 L1060,565 M1110,510 L1112,565 M1155,515 L1158,565 M1200,512 L1196,565 M1245,519 L1246,565 M1290,514 L1294,565 M1335,522 L1332,565"/>
+      </g>
+
+      <!-- شجرة يابسة يسار -->
+      <path d="M135,620 L152,440 L118,360 L90,320 M152,440 L185,370 L225,335 M135,395 L82,380 M170,398 L210,382" stroke="#08090d" stroke-width="11" stroke-linecap="round" fill="none"/>
+      <path d="M118,360 L102,300 M185,370 L198,312 M225,335 L252,315 M90,320 L65,296" stroke="#08090d" stroke-width="5" stroke-linecap="round" fill="none"/>
+
+      <!-- شجرة يابسة يمين -->
+      <path d="M1305,620 L1288,430 L1328,350 L1358,305 M1288,430 L1245,355 L1205,320 M1305,390 L1362,368 M1265,388 L1224,370" stroke="#08090d" stroke-width="11" stroke-linecap="round" fill="none"/>
+      <path d="M1328,350 L1342,285 M1245,355 L1232,298 M1205,320 L1176,304 M1358,305 L1386,286" stroke="#08090d" stroke-width="5" stroke-linecap="round" fill="none"/>
+
+      <!-- هيكل الدار المهجورة الرئيسي -->
+      <g fill="url(#manorGrad)">
+        <!-- جناح أيسر -->
+        <rect x="495" y="340" width="130" height="200"/>
+        <polygon points="482,340 560,268 638,340"/>
+        <!-- جناح أيمن -->
+        <rect x="815" y="345" width="130" height="195"/>
+        <polygon points="802,345 880,272 958,345"/>
+        <!-- المبنى الأوسط -->
+        <rect x="615" y="295" width="210" height="245"/>
+        <polygon points="600,295 720,210 840,295"/>
+        <!-- برج جانبي مائل قليلاً -->
+        <rect x="572" y="218" width="66" height="130"/>
+        <polygon points="564,218 605,135 646,218"/>
+        <!-- مداخن -->
+        <rect x="765" y="182" width="24" height="70"/>
+        <rect x="875" y="232" width="20" height="55"/>
+        <!-- شرفة أمامية -->
+        <rect x="650" y="455" width="140" height="85"/>
+        <polygon points="640,455 720,418 800,455"/>
+      </g>
+
+      <!-- نوافذ الدار (بعضها مغلق بألواح، وبعضها متصل بمحاكاة نور البيت) -->
+      <g>
+        <!-- دخان خفيف من المدخنة -->
+        <circle cx="777" cy="170" r="8" fill="#8b95a8" opacity="0.16" class="chimney-smoke smoke-1"/>
+        <circle cx="782" cy="154" r="12" fill="#8b95a8" opacity="0.11" class="chimney-smoke smoke-2"/>
+
+        <!-- نافذة البرج -->
+        <path d="M594,242 Q605,226 616,242 L616,274 L594,274 Z" fill="#050608"/>
+        <path d="M594,242 Q605,226 616,242 L616,274 L594,274 Z" fill="#e5a94c" class="house-window-glow"/>
+
+        <!-- نافذة العلية المضيئة -->
+        <circle cx="720" cy="264" r="34" fill="url(#windowGlow)" class="house-window-halo flicker-window"/>
+        <path d="M708,256 Q720,242 732,256 L732,280 L708,280 Z" fill="#050608"/>
+        <path d="M708,256 Q720,242 732,256 L732,280 L708,280 Z" fill="#e5a94c" class="house-window-glow flicker-window"/>
+        <line x1="720" y1="246" x2="720" y2="280" stroke="#0d0f14" stroke-width="2"/>
+        <line x1="708" y1="264" x2="732" y2="264" stroke="#0d0f14" stroke-width="2"/>
+
+        <!-- نوافذ الطابق الثاني -->
+        <rect x="645" y="328" width="28" height="46" rx="2" fill="#050608"/>
+        <rect x="706" y="328" width="28" height="46" rx="2" fill="#050608"/>
+        <rect x="706" y="328" width="28" height="46" rx="2" fill="#d9973b" class="house-window-glow"/>
+        <rect x="767" y="328" width="28" height="46" rx="2" fill="#050608"/>
+        <!-- ألواح خشبية مائلة على نافذة -->
+        <line x1="642" y1="340" x2="676" y2="352" stroke="#1b1815" stroke-width="4"/>
+        <line x1="643" y1="362" x2="675" y2="356" stroke="#1b1815" stroke-width="4"/>
+
+        <!-- نوافذ الأجنحة -->
+        <rect x="526" y="378" width="28" height="48" rx="2" fill="#050608"/>
+        <rect x="526" y="378" width="28" height="48" rx="2" fill="#d18d35" class="house-window-glow flicker-window-slow"/>
+        <rect x="526" y="452" width="28" height="48" rx="2" fill="#050608"/>
+        <circle cx="894" cy="402" r="32" fill="url(#windowGlow)" class="house-window-halo flicker-window-slow"/>
+        <rect x="880" y="378" width="28" height="48" rx="2" fill="#050608"/>
+        <rect x="880" y="378" width="28" height="48" rx="2" fill="#e0a043" class="house-window-glow flicker-window-slow"/>
+        <line x1="894" y1="378" x2="894" y2="426" stroke="#0d0f14" stroke-width="2"/>
+        <rect x="880" y="452" width="28" height="48" rx="2" fill="#050608"/>
+        <!-- باب الدار -->
+        <path d="M702,540 L702,486 Q720,468 738,486 L738,540 Z" fill="#040507"/>
+        <ellipse cx="720" cy="532" rx="48" ry="18" fill="url(#windowGlow)" class="house-window-halo"/>
+      </g>
+
+      <!-- أرضية أمامية -->
+      <path d="M0,540 Q360,520 720,536 T1440,530 L1440,620 L0,620 Z" fill="#06070a"/>
+    </svg>
+
+    <div class="fog-layer fog-one"></div>
+    <div class="fog-layer fog-two"></div>
+    <div class="dust-layer" id="dustLayer"></div>
+    <div class="vignette"></div>
+  </div>
+
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">❖</span>
+        <div class="brand-text">
+          <span class="brand-title" id="bookTitle">الدار المهجورة</span>
+          <span class="brand-subtitle" id="bookSubtitle">نسخة رقمية تفاعلية</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="scene-simulator" role="group" aria-label="محاكي إضاءة المشهد">
+          <button class="sim-btn active" id="toggleHouseLight" type="button" aria-pressed="true" title="تشغيل أو إطفاء نور البيت">
+            <span class="sim-dot"></span>
+            <span>نور البيت</span>
+          </button>
+          <button class="sim-btn active" id="toggleMoon" type="button" aria-pressed="true" title="تشغيل أو إطفاء القمر">
+            <span class="sim-dot"></span>
+            <span>القمر</span>
+          </button>
+        </div>
+        <button class="icon-btn" id="moodBtn" title="تبديل الإضاءة (شمعة / ضوء القمر)" aria-label="تبديل الإضاءة">🕯</button>
+        <button class="icon-btn" id="fullscreenBtn" title="ملء الشاشة" aria-label="ملء الشاشة">⛶</button>
+      </div>
+    </header>
+
+    <section class="reader" aria-label="قارئ الرواية">
+      <div class="ambient ambient-one"></div>
+      <div class="ambient ambient-two"></div>
+
+      <div class="book-stage" id="bookStage">
+        <div class="book closed" id="book">
+          <!-- مجسم الكتاب ثلاثي الأبعاد (عندما يكون مغلقاً) -->
+          <div class="book-3d-shell" id="bookShell">
+            <!-- الغلاف الأمامي (يدور عند الفتح) -->
+            <div class="cover-panel" id="coverPanel" role="button" tabindex="0" aria-label="اسحب لتدوير الكتاب أو اضغط لفتحه">
+              <div class="cover-face cover-front">
+                <img id="coverImage" src="images/cover.jpg" alt="غلاف الرواية">
+                <div class="cover-fallback" id="coverFallback">
+                  <div class="cover-ornament top">✦ ─── ❖ ─── ✦</div>
+                  <span class="cover-kicker">رواية غامضة</span>
+                  <h1 class="cover-title" id="coverTitle">الدار المهجورة</h1>
+                  <span class="cover-rule"></span>
+                  <span class="cover-author" id="coverAuthor">إصدار خاص</span>
+                  <div class="cover-ornament bottom">❖</div>
+                </div>
+                <div class="cover-spine-crease"></div>
+                <div class="cover-shine"></div>
+              </div>
+              <div class="cover-face cover-inner">
+                <div class="inner-cover-ornament">
+                  <span>❖</span>
+                  <p>الدار المهجورة</p>
+                  <small>بداية الحكاية...</small>
+                </div>
+              </div>
+            </div>
+
+            <!-- الغلاف الخلفي وكعب الكتاب وحواف الصفحات ثلاثية الأبعاد -->
+            <div class="book-back-cover" aria-hidden="true"></div>
+            <div class="book-spine-3d" aria-hidden="true">
+              <span>الدار المهجورة</span>
+            </div>
+            <div class="book-edge-right" aria-hidden="true"></div>
+            <div class="book-edge-top" aria-hidden="true"></div>
+            <div class="book-edge-bottom" aria-hidden="true"></div>
+          </div>
+
+          <!-- الصفحات المفتوحة -->
+          <div class="spread" id="spread" aria-live="polite">
+            <div class="page page-left" id="leftPageBox" title="الصفحة السابقة">
+              <img id="leftImage" alt="الصفحة اليسرى">
+              <div class="intro-page intro-left" id="introLeft" hidden>
+                <div class="intro-frame">
+                  <span class="intro-kicker" id="introSubtitle">رواية غموض وإثارة</span>
+                  <h2 class="intro-title" id="introTitle">الدار المهجورة</h2>
+                  <div class="intro-divider">✦ ─── ❖ ─── ✦</div>
+                  <p class="intro-author" id="introAuthor">إصدار خاص</p>
+                  <span class="intro-emblem" aria-hidden="true">🏚️</span>
+                </div>
+              </div>
+              <span class="page-number" id="leftNumber"></span>
+              <div class="page-corner left-corner" aria-hidden="true"></div>
+            </div>
+            <div class="page page-right" id="rightPageBox" title="الصفحة التالية">
+              <img id="rightImage" alt="الصفحة اليمنى">
+              <div class="intro-page intro-right" id="introRight" hidden>
+                <div class="intro-concept-wrap">
+                  <span class="concept-label">مفهوم القصة</span>
+                  <h3 class="concept-heading">ما وراء الأبواب المغلقة...</h3>
+                  <p class="concept-text" id="storyConcept">
+                    على أطراف البلدة القديمة، تقف دارٌ مهجورة منذ عقود، تُحكى عنها همساتٌ لا تجرؤ الألسن على ترديدها ليلاً. حين يُفتح بابها الموصد أخيراً، لا يعثر الداخل على غبار الزمن فحسب، بل على ذكرياتٍ حيةٍ وأسرارٍ كانت تنتظر من يقرأها سطراً بسطر.
+                  </p>
+                  <button class="enter-story-btn" id="enterStoryBtn" type="button">
+                    <span>ادخل إلى الرواية</span>
+                    <span class="enter-arrow">←</span>
+                  </button>
+                </div>
+              </div>
+              <span class="page-number" id="rightNumber"></span>
+              <div class="page-corner right-corner" aria-hidden="true"></div>
+            </div>
+            <div class="flip-sheet" id="flipSheet">
+              <div class="flip-face flip-front"><img id="flipFront" alt=""></div>
+              <div class="flip-face flip-back"><img id="flipBack" alt=""></div>
+            </div>
+            <div class="spine"></div>
+          </div>
+          <div class="book-shadow"></div>
+        </div>
+      </div>
+
+      <div class="reader-hint" id="readerHint">اسحب لتدوير الكتاب ثلاثي الأبعاد • اضغط لفتحه</div>
+
+      <div class="controls">
+        <div class="controls-group">
+          <button class="control-btn" id="homeBtn" title="العودة إلى الغلاف" aria-label="العودة إلى الغلاف">
+            <span class="home-icon">⌂</span><span>الغلاف</span>
+          </button>
+          <button class="control-btn" id="introBtn" title="العودة إلى الصفحة الأولى" aria-label="الصفحة الأولى">
+            <span class="intro-icon">📖</span><span>الصفحة الأولى</span>
+          </button>
+        </div>
+
+        <div class="page-controls-wrap">
+          <div class="page-controls">
+            <button class="arrow-btn" id="prevBtn" aria-label="الصفحة السابقة" title="السابق">‹</button>
+            <div class="page-counter">
+              <strong id="currentPage">0</strong>
+              <span class="counter-divider">/</span>
+              <span id="totalPages">0</span>
+            </div>
+            <button class="arrow-btn" id="nextBtn" aria-label="الصفحة التالية" title="التالي">›</button>
+          </div>
+          <div class="reading-progress" aria-hidden="true">
+            <div class="reading-progress-bar" id="progressBar"></div>
+          </div>
+        </div>
+
+        <button class="control-btn" id="helpBtn" title="اختصارات وتعليمات القراءة">
+          <span class="help-icon">؟</span><span>مساعدة</span>
+        </button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>DARK MANOR EDITION</span>
+      <span class="footer-dot"></span>
+      <span id="statusText">جاهز للقراءة</span>
+    </footer>
+  </main>
+
+  <!-- نافذة المساعدة -->
+  <div class="modal-backdrop" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="helpTitle">دليل القراءة والاختصارات</h2>
+        <button class="modal-close" id="closeHelpBtn" aria-label="إغلاق">✕</button>
+      </div>
+      <ul class="shortcut-list">
+        <li><span>فتح الرواية</span><kbd>Enter</kbd> أو النقر على الغلاف</li>
+        <li><span>الصفحة التالية</span><kbd>→</kbd> أو النقر على الصفحة اليمنى</li>
+        <li><span>الصفحة السابقة</span><kbd>←</kbd> أو النقر على الصفحة اليسرى</li>
+        <li><span>العودة للغلاف</span><kbd>Home</kbd></li>
+        <li><span>على الهاتف</span>اسحب يميناً أو يساراً لتقليب الصفحات</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
